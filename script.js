@@ -19,7 +19,7 @@ const CONFIG = {
       display: "Tommyboy",
       parents: "Son of Late Chief Hycent & Mrs Florence Opene"
     },
-    seal: "G&T",                       // TODO confirm seal letters
+    seal: "G&T",
     hashtag: "#GT2026",
     tagline: "To Have And To Hold"     // TODO confirm tagline
   },
@@ -28,25 +28,35 @@ const CONFIG = {
     startISO: "2026-12-26T10:00:00+01:00",   // Africa/Lagos (WAT, UTC+1)
     durationHours: 4,                         // TODO confirm length (used for the calendar entry)
     dateText: "Saturday, 26th December 2026",
-    timeText: "10:00 AM",
-    city: "",                                 // TODO e.g. "Owerri, Imo State" (hidden while empty)
+    timeText: "10:00 AM Prompt",
+    city: "Jos, Plateau State",
     calendarTitle: "Genny & Tommyboy's Wedding"
   },
 
+  // Wording at the top of the invitation card (taken from the printed card)
+  invitation: {
+    familyA: "Late Alhaji S.I & Mrs Fidelia Iroh",
+    familyB: "Late Chief Hycent & Mrs Florence Opene",
+    request: "Cordially request the honor of your presence at the solemnization of Holy Matrimony of their children",
+    dateIntro: "on",
+    showParentsUnderNames: false             // parents are already named above; set true to show them under each name too
+  },
+
   // Colours of the Day (shown as round swatches). Accent swatch looks metallic.
-  colours: [                                   // TODO confirm the colours of the day
-    { name: "Magenta Plum", hex: "#7a1253" },
-    { name: "Burgundy",     hex: "#8e1b3a" },
-    { name: "Blush",        hex: "#f2c6bc" },
-    { name: "Sage",         hex: "#9fa88e" },
-    { name: "Rose Gold",    hex: "#d9a3a0", accent: true }
+  colours: [
+    { name: "White",           hex: "#ffffff" },
+    { name: "Sage Green",      hex: "#8f9f84" },
+    { name: "Champagne Gold",  hex: "#d4b36a", accent: true },
+    { name: "Burgundy",        hex: "#7e1230" }
   ],
 
   // Venues. Leave mapQuery empty to show "details coming soon" with no map buttons.
   // mapQuery = the exact address text as Google Maps shows it. mapsUrl = optional pasted link that overrides it.
   venues: [
-    { key: "ceremony",  label: "Ceremony",  name: "", subName: "", address: "", mapQuery: "", mapsUrl: "" },  // TODO
-    { key: "reception", label: "Reception", name: "", subName: "", address: "", mapQuery: "", mapsUrl: "" }   // TODO
+    { key: "ceremony",  label: "Church Ceremony", name: "Ark of Covenant Restoration Center", subName: "Solemnization of Holy Matrimony",
+      address: "Dadin Kowa New Abj Road, Jos", mapQuery: "Ark of Covenant Restoration Center, Dadin Kowa New Abj Road, Jos", mapsUrl: "" },
+    { key: "reception", label: "Reception", name: "Emerald Resort and Gardens", subName: "Follows immediately after the ceremony",
+      address: "Zaramaganda Rafeild Road, Jos", mapQuery: "Emerald Resort and Gardens, Zaramaganda Rafeild Road, Jos", mapsUrl: "" }   // TODO check spelling of the road on Google Maps
   ],
 
   father: { label: "Father of the Day", names: "", role: "" },     // optional, hidden while names is empty
@@ -83,19 +93,21 @@ const CONFIG = {
     { src: "assets/g08.webp", w: 720,  h: 1080, alt: "Genny and Tommyboy seated together" }
   ],
 
-  toast: [                                       // TODO replace with the couple's own toast if they have one
+  toast: [
     "Here is to love that begins as friendship and grows into forever.",
     "Here is to laughter that fills every room you walk into.",
     "Here is to patience, kindness and holding on through every season.",
     "Here is to a home built on trust, joy and grace.",
     "May every day together be sweeter than the last.",
-    "Genny and Tommyboy, to a lifetime of love!"
+    "I found the one whom my soul loves."
   ],
+  toastRef: "Song of Solomon 3:4",
 
   contact: {
-    name: "",             // TODO coordinator's name, e.g. "Our wedding coordinator"
-    callNumber: "",       // TODO phone for "Call to RSVP" (e.g. 0803 000 0000). Buttons stay hidden while empty.
-    whatsappNumber: ""    // TODO international format, no plus (e.g. 2348030000000)
+    name: "our wedding coordinators",
+    numbers: ["0806 859 0616", "0703 458 6272", "0806 471 0762"],   // RSVP numbers from the printed card
+    callNumber: "0806 859 0616",
+    whatsappNumber: "2348068590616"      // TODO confirm this number is on WhatsApp (international format, no plus)
   },
 
   rsvp: {
@@ -113,9 +125,9 @@ const CONFIG = {
   },
 
   faq: [
-    { q: "What is the dress code?", a: "We would love to see you in our colours of the day.", swatches: true },
+    { q: "What is the dress code?", a: "White, Sage Green, Champagne Gold and Burgundy. We would love to see you in our colours of the day.", swatches: true },
     { q: "Where can I park?", a: "Parking details will be shared closer to the day." },          // TODO
-    { q: "Where can I stay?", a: "Accommodation suggestions will be shared closer to the day." }, // TODO
+    { q: "Where can I stay?", a: "Accommodation suggestions in Jos will be shared closer to the day." }, // TODO
     { q: "Who can I contact for help?", contact: true },     // appears once contact.callNumber or whatsappNumber is filled
     { q: "Who created this beautiful wedding website?",
       a: "This website was proudly designed by G.O.C | Brand Strategist \u00D7 AI, where we create beautiful, personalized digital wedding experiences.",
@@ -360,6 +372,7 @@ const QR = (function () {
     const v = get(C, n.getAttribute("data-cfg"));
     if (v == null || v === "") { n.hidden = true; } else { n.textContent = v; }
   });
+  if (!C.invitation.showParentsUnderNames) $$("[data-parents]").forEach(n => { n.hidden = true; });
   const guest = (params.get("guest") || "").trim().slice(0, 60);
   if (guest) {
     const g1 = $("#envGuest"), g2 = $("#guestCard");
@@ -593,7 +606,8 @@ const QR = (function () {
   const venueText = mainVenue ? (mainVenue.name ? mainVenue.name + ", " : "") + (mainVenue.address || mainVenue.mapQuery) : "";
   const startD = new Date(target), endD = new Date(target + (C.event.durationHours || 4) * 3600000);
   const stamp = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const calDesc = "Join us as we celebrate our union in marriage. " + C.couple.hashtag + " " + C.site.url;
+  const recep = C.venues.find(v => v.key === "reception");
+  const calDesc = "Join us as we celebrate our union in marriage." + (recep && recep.name ? " Reception: " + recep.name + ", " + recep.address + "." : "") + " " + C.couple.hashtag + " " + C.site.url;
   $("#calGoogle").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
     "&text=" + encodeURIComponent(C.event.calendarTitle) +
     "&dates=" + stamp(startD) + "/" + stamp(endD) +
@@ -707,7 +721,7 @@ const QR = (function () {
       const who = C.contact.name || "our coordinator";
       pad.appendChild(el("p", null, "Please reach out to " + who + ":"));
       const row = el("p", "faq-links");
-      if (C.contact.callNumber) { const a = el("a", null, "Call " + C.contact.callNumber); a.href = phoneLink(C.contact.callNumber); row.appendChild(a); }
+      (C.contact.numbers && C.contact.numbers.length ? C.contact.numbers : [C.contact.callNumber].filter(Boolean)).forEach(n => { const a = el("a", null, "Call " + n); a.href = phoneLink(n); row.appendChild(a); });
       if (C.contact.whatsappNumber && digits(C.contact.whatsappNumber) !== digits(C.contact.callNumber).replace(/^0/, "234")) {
         const a = el("a", null, "WhatsApp +" + digits(C.contact.whatsappNumber)); a.href = "https://wa.me/" + digits(C.contact.whatsappNumber); a.target = "_blank"; a.rel = "noopener"; row.appendChild(a);
       }
@@ -753,7 +767,9 @@ const QR = (function () {
 
   const waNum = digits(C.contact.whatsappNumber), callNum = C.contact.callNumber;
   if (waNum) { const a = $("#rsWhatsapp"); a.hidden = false; }
-  if (callNum) { const a = $("#rsCall"); a.hidden = false; a.href = phoneLink(callNum); a.textContent = "Call to RSVP"; }
+  (C.contact.numbers && C.contact.numbers.length ? C.contact.numbers : (callNum ? [callNum] : [])).forEach((n, i, all) => {
+    const a = el("a", "btn btn-ghost-dark", all.length > 1 ? "Call " + n : "Call to RSVP"); a.href = phoneLink(n); $("#rsCalls").appendChild(a);
+  });
   function waLink() {
     const name = $("#rsName").value.trim() || guest || "[my name]";
     const att = (form.attending.value === "No") ? "regretfully decline" : "joyfully accept";

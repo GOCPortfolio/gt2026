@@ -119,21 +119,25 @@
         <p class="hashtag gold-text" data-cfg="couple.hashtag"></p>
         <p class="tagline" data-cfg="couple.tagline"></p>
         <p class="guest-greet" id="guestCard" hidden></p>
-        <p class="blessing">With the consent and blessings of both families</p>
+        <p class="blessing fam-h">The Families of</p>
+        <p class="fam" data-cfg="invitation.familyA"></p>
+        <p class="fam-and script gold-text" aria-hidden="true">and</p>
+        <p class="fam" data-cfg="invitation.familyB"></p>
+        <p class="request" data-cfg="invitation.request"></p>
 
         <div class="person">
           <p class="p-title"><span data-cfg="couple.bride.title"></span> <span class="caps" data-cfg="couple.bride.given"></span></p>
           <p class="p-sur script gold-text" data-cfg="couple.bride.surname"></p>
-          <p class="p-par" data-cfg="couple.bride.parents"></p>
+          <p class="p-par" data-cfg="couple.bride.parents" data-parents></p>
         </div>
         <div class="amp-div" aria-hidden="true"><img src="assets/swash.svg" alt="" width="240" height="24"><span class="script gold-text">&amp;</span></div>
         <div class="person">
           <p class="p-title"><span data-cfg="couple.groom.title"></span> <span class="caps" data-cfg="couple.groom.given"></span></p>
           <p class="p-sur script gold-text" data-cfg="couple.groom.surname"></p>
-          <p class="p-par" data-cfg="couple.groom.parents"></p>
+          <p class="p-par" data-cfg="couple.groom.parents" data-parents></p>
         </div>
 
-        <p class="joyful">Joyfully invite you to celebrate our union in marriage on</p>
+        <p class="joyful" data-cfg="invitation.dateIntro"></p>
         <p class="when-date" data-cfg="event.dateText"></p>
         <p class="when-time">at <span data-cfg="event.timeText"></span></p>
 
@@ -205,6 +209,7 @@
     <div class="wrap center">
       <h2 class="h-script gold-text" id="to-h">Wedding Toast</h2>
       <div class="toast-lines" id="toastLines"></div>
+      <p class="toast-ref" data-cfg="toastRef"></p>
     </div>
   </section>
 
@@ -269,7 +274,7 @@
 
       <div class="btn-row" id="rsvpAlt">
         <a class="btn btn-wa" id="rsWhatsapp" target="_blank" rel="noopener" hidden>RSVP on WhatsApp</a>
-        <a class="btn btn-ghost-dark" id="rsCall" hidden>Call to RSVP</a>
+        <span id="rsCalls" class="calls"></span>
       </div>
     </div>
   </section>
